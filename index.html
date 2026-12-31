@@ -402,72 +402,165 @@
       100% { transform: translate(var(--dx, 0px), var(--dy, -105vh)) scale(var(--sc, 1.3)) rotate(var(--rot, 25deg)); opacity: 0; }
     }
 
-    /* نافذة البانر السرية — ستايل الورق والشعر */
+    /* نافذة البانر السرية — ستايل الورق + شعاع نور + ورود وقلوب */
     .secret-modal {
       position: fixed; inset: 0; z-index: 2000;
-      background: rgba(8, 6, 4, 0.9);
+      background: rgba(8, 6, 4, 0.92);
       backdrop-filter: blur(14px);
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .secret-modal.open { display: flex; }
+
     .secret-box {
-      width: 100%; max-width: 440px; max-height: 90vh;
+      width: 100%; max-width: 440px; max-height: 92vh;
       background:
-        radial-gradient(circle at 50% 48%, rgba(168, 74, 78, 0.18) 0%, rgba(168, 74, 78, 0.08) 38%, transparent 62%),
-        linear-gradient(160deg, #dfd2be 0%, #cdbda5 52%, #bfb09a 100%);
-      border: 1px solid rgba(112, 62, 56, 0.35);
-      border-radius: 24px; padding: 26px 20px 22px; text-align: center; position: relative;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), inset 0 0 40px rgba(90, 65, 45, 0.18);
-      animation: qamarinModalIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      overflow-y: auto;
+        radial-gradient(circle at 50% 48%, rgba(168, 74, 78, 0.2) 0%, rgba(168, 74, 78, 0.08) 40%, transparent 65%),
+        linear-gradient(160deg, #e5d8c4 0%, #d3c3ab 52%, #c4b39c 100%);
+      border: 1px solid rgba(112, 62, 56, 0.38);
+      border-radius: 26px; padding: 26px 20px 22px; text-align: center; position: relative;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.88), inset 0 0 42px rgba(90, 65, 45, 0.2);
+      animation: qamarinModalIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
       color: #2b211a;
+      touch-action: pan-y;
     }
     @keyframes qamarinModalIn {
-      from { opacity: 0; transform: translateY(20px) scale(0.94); }
+      from { opacity: 0; transform: translateY(24px) scale(0.92); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
+
+    /* شعاع نور متحرك عند الدخول */
+    .light-beam {
+      position: absolute; inset: -40%;
+      background: linear-gradient(115deg, transparent 35%, rgba(255, 248, 225, 0.45) 50%, transparent 65%);
+      transform: translateX(-120%) rotate(12deg);
+      pointer-events: none; z-index: 4; opacity: 0;
+    }
+    .light-beam.sweep { animation: beamSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes beamSweep {
+      0% { opacity: 0; transform: translateX(-120%) rotate(12deg); }
+      30% { opacity: 1; }
+      100% { opacity: 0; transform: translateX(120%) rotate(12deg); }
+    }
+
+    /* كانفاس الورود والقلوب والكونفيتي داخل البانر */
+    #secretFxCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 3;
+    }
+
     .secret-box::before {
       content: "I love you   I love you   I love you";
       position: absolute; inset: 14px;
       display: flex; align-items: center; justify-content: center;
       font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.5rem;
       color: rgba(110, 82, 65, 0.08); pointer-events: none; line-height: 2.2;
-      word-spacing: 12px;
+      word-spacing: 12px; z-index: 1;
     }
     .close-modal {
       position: absolute; top: 12px; left: 14px; background: none; border: none;
-      color: #5e2226; font-size: 1.45rem; cursor: pointer; z-index: 5; font-weight: 700;
+      color: #5e2226; font-size: 1.45rem; cursor: pointer; z-index: 6; font-weight: 700;
     }
     .secret-auth-title {
-      font-family: 'Aref Ruqaa', serif; font-size: 2rem; color: #5e2226; margin-bottom: 6px;
+      font-family: 'Aref Ruqaa', serif; font-size: 2rem; color: #5e2226; margin-bottom: 6px; position: relative; z-index: 5;
     }
     .secret-input {
       width: 100%; padding: 12px 14px; margin: 14px 0 12px; border-radius: 12px;
-      border: 1px solid rgba(94, 34, 38, 0.35); background: rgba(255, 250, 242, 0.72);
-      color: #2b211a; font-size: 1rem; text-align: center; outline: none;
+      border: 1px solid rgba(94, 34, 38, 0.35); background: rgba(255, 250, 242, 0.78);
+      color: #2b211a; font-size: 1rem; text-align: center; outline: none; position: relative; z-index: 5;
     }
     .secret-btn {
       width: 100%; padding: 12px; border-radius: 12px; border: none;
       background: linear-gradient(145deg, #6e262b, #4a171b); color: #f6ede0;
-      font-weight: 700; font-size: 1rem; cursor: pointer;
+      font-weight: 700; font-size: 1rem; cursor: pointer; position: relative; z-index: 5;
     }
-    .secret-error { color: #8c1d24; font-size: 0.9rem; min-height: 22px; margin-top: 8px; font-weight: 600; }
+    .secret-error { color: #8c1d24; font-size: 0.9rem; min-height: 22px; margin-top: 8px; font-weight: 600; position: relative; z-index: 5; }
 
-    .dedication-viewer { display: none; position: relative; z-index: 2; }
+    /* عرض صفحات الإهداء */
+    .dedication-viewer { display: none; position: relative; z-index: 5; }
     .dedication-viewer.show { display: block; animation: letterReveal 0.6s ease; }
     .dedication-heading {
       font-family: 'Aref Ruqaa', serif; font-size: 2.3rem; color: #5e1d22;
-      margin-bottom: 8px; line-height: 1.4;
+      margin-bottom: 6px; line-height: 1.4;
+      text-shadow: 0 0 18px rgba(255, 235, 195, 0.7);
     }
     .dedication-heart {
-      font-size: 1.55rem; margin-bottom: 6px; display: inline-block;
+      font-size: 1.55rem; margin-bottom: 4px; display: inline-block;
       animation: beatHeart 1.3s ease-in-out infinite;
     }
     .dedication-text {
       font-family: 'Amiri', serif; font-size: 1.24rem; line-height: 2.15;
       color: #221914; white-space: pre-line; padding: 8px 6px;
       min-height: 220px; display: flex; flex-direction: column; justify-content: center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
     }
+    .dedication-text.slide-left { opacity: 0; transform: translateX(-28px) scale(0.98); }
+    .dedication-text.slide-right { opacity: 0; transform: translateX(28px) scale(0.98); }
+
+    .swipe-tip {
+      font-size: 0.78rem; color: rgba(94, 29, 34, 0.68);
+      margin-top: 4px; letter-spacing: 0.3px;
+    }
+
+    /* قلب النجوم التفاعلي في نهاية الرسالة */
+    .finale-star-heart-wrap {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+      position: relative;
+    }
+    .finale-star-heart-wrap.show { display: flex; animation: popIn 0.7s ease; }
+
+    .star-heart-btn {
+      position: relative;
+      width: 196px; height: 176px;
+      background: none; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      filter: drop-shadow(0 0 22px rgba(255, 226, 162, 0.75));
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .star-heart-btn:active { transform: scale(0.92); }
+    .star-heart-svg { width: 100%; height: 100%; overflow: visible; }
+    .star-heart-label {
+      position: absolute;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.45rem;
+      color: #fff8e7;
+      text-shadow: 0 0 14px #ffb86c, 0 0 26px #ff6b8b;
+      pointer-events: none;
+      animation: beatHeart 1.8s ease-in-out infinite;
+    }
+
+    .moon-burst-stage {
+      display: none;
+      position: relative;
+      width: 190px; height: 150px;
+      align-items: center; justify-content: center;
+      margin-top: 8px;
+    }
+    .moon-burst-stage.show { display: flex; animation: popIn 0.65s ease; }
+    .center-moon-glow {
+      width: 78px; height: 78px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fffdf7, #f3e0b5 60%, #c89b4b 100%);
+      box-shadow: 0 0 32px #fff2cc, 0 0 65px rgba(243, 224, 181, 0.75);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.3rem;
+      animation: moonFloat 2.8s ease-in-out infinite;
+      z-index: 3;
+    }
+    @keyframes moonFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.06); }
+    }
+    .orbit-star {
+      position: absolute;
+      font-size: 1.25rem;
+      animation: starSpinOrbit 5s linear infinite;
+      filter: drop-shadow(0 0 8px #ffe49c);
+    }
+
     .dedication-nav {
       display: flex; align-items: center; justify-content: space-between;
       margin-top: 14px; gap: 10px;
@@ -632,7 +725,9 @@
   </section>
 
   <div class="secret-modal" id="secretModal">
-    <div class="secret-box">
+    <div class="secret-box" id="secretBox">
+      <div class="light-beam" id="lightBeam"></div>
+      <canvas id="secretFxCanvas"></canvas>
       <button class="close-modal" id="closeSecretModal">✕</button>
 
       <div id="secretAuthView">
@@ -647,6 +742,36 @@
         <div class="dedication-heart" aria-hidden="true">❤️</div>
         <div class="dedication-heading" id="dedicationHeading">إهداء</div>
         <div class="dedication-text" id="dedicationText"></div>
+
+        <div class="finale-star-heart-wrap" id="finaleStarHeartWrap">
+          <button class="star-heart-btn" id="starHeartBtn" aria-label="بحبك يا عمري">
+            <svg class="star-heart-svg" viewBox="0 0 200 180">
+              <defs>
+                <radialGradient id="starHeartGrad" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#ff9ebb" />
+                  <stop offset="65%" stop-color="#b83b5e" />
+                  <stop offset="100%" stop-color="#5e1d22" />
+                </radialGradient>
+              </defs>
+              <path d="M100 165 C30 115 10 68 35 35 C56 8 86 20 100 42 C114 20 144 8 165 35 C190 68 170 115 100 165 Z"
+                    fill="url(#starHeartGrad)" stroke="#fff3d6" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <g fill="#fff8e7">
+                <circle cx="100" cy="34" r="3.5"/><circle cx="62" cy="30" r="3"/><circle cx="138" cy="30" r="3"/>
+                <circle cx="35" cy="56" r="3"/><circle cx="165" cy="56" r="3"/><circle cx="46" cy="96" r="2.8"/>
+                <circle cx="154" cy="96" r="2.8"/><circle cx="72" cy="130" r="2.8"/><circle cx="128" cy="130" r="2.8"/>
+                <circle cx="100" cy="156" r="3.5"/>
+              </g>
+            </svg>
+            <span class="star-heart-label">بحبك يا عمري</span>
+          </button>
+
+          <div class="moon-burst-stage" id="moonBurstStage">
+            <div class="center-moon-glow" title="قمر">🌕</div>
+          </div>
+        </div>
+
+        <div class="swipe-tip">← اسحبي بإيدك للتقليب بين الصفحات →</div>
+
         <div class="dedication-nav">
           <button class="nav-page-btn" id="prevPageBtn">السابق</button>
           <div class="page-dots" id="pageDots"></div>
@@ -814,6 +939,7 @@
       },
       {
         title: "ختامًا",
+        isFinale: true,
         text: `يا ساكنةَ القلب، ويا حبيبةَ العمر،
 إنّني أستقبل عاماً جديداً بكل ما في نفسي من الرجاء بأن يديمكِ الله لي، ويبارك لي
 في محبتكِ، ويهبني أعواماً كثيرةً إلى جواركِ،
@@ -825,6 +951,10 @@
 
     const malokaBanner = document.getElementById("malokaBanner");
     const secretModal = document.getElementById("secretModal");
+    const secretBox = document.getElementById("secretBox");
+    const lightBeam = document.getElementById("lightBeam");
+    const fxCanvas = document.getElementById("secretFxCanvas");
+    const fxCtx = fxCanvas.getContext("2d");
     const closeSecretModal = document.getElementById("closeSecretModal");
     const secretInput = document.getElementById("secretInput");
     const unlockSecretBtn = document.getElementById("unlockSecretBtn");
@@ -833,30 +963,132 @@
     const dedicationViewer = document.getElementById("dedicationViewer");
     const dedicationHeading = document.getElementById("dedicationHeading");
     const dedicationText = document.getElementById("dedicationText");
+    const finaleStarHeartWrap = document.getElementById("finaleStarHeartWrap");
+    const starHeartBtn = document.getElementById("starHeartBtn");
+    const moonBurstStage = document.getElementById("moonBurstStage");
     const prevPageBtn = document.getElementById("prevPageBtn");
     const nextPageBtn = document.getElementById("nextPageBtn");
     const pageDots = document.getElementById("pageDots");
     const copySecretBtn = document.getElementById("copySecretBtn");
 
-    let bannerTapCount = 0, bannerTapTimer = null, currentPage = 0;
+    let bannerTapCount = 0, bannerTapTimer = null, currentPage = 0, fxParticles = [], fxRunning = false;
+    const fxGlyphs = ["🌹", "🌸", "🌷", "❤️", "💛", "🩷", "💜", "🩵", "✨", "⭐"];
 
-    function renderDedicationPage() {
-      const p = dedicationPages[currentPage];
-      dedicationHeading.textContent = p.title;
-      dedicationHeading.style.display = p.title ? "block" : "none";
-      dedicationText.textContent = p.text;
-      prevPageBtn.disabled = currentPage === 0;
-      nextPageBtn.disabled = currentPage === dedicationPages.length - 1;
-      pageDots.innerHTML = dedicationPages.map((_, i) =>
-        `<span class="page-dot ${i === currentPage ? "active" : ""}"></span>`
-      ).join("");
+    function resizeFxCanvas() {
+      fxCanvas.width = secretBox.clientWidth || 400;
+      fxCanvas.height = secretBox.clientHeight || 560;
     }
 
+    function spawnSecretAtmosphere(burstCount = 26) {
+      resizeFxCanvas();
+      for (let i = 0; i < burstCount; i++) {
+        fxParticles.push({
+          x: Math.random() * fxCanvas.width,
+          y: fxCanvas.height + Math.random() * 60,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: -(Math.random() * 1.7 + 0.8),
+          size: Math.random() * 13 + 12,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.05,
+          glyph: fxGlyphs[Math.floor(Math.random() * fxGlyphs.length)],
+          alpha: 1
+        });
+      }
+      if (!fxRunning) {
+        fxRunning = true;
+        loopFx();
+      }
+    }
+
+    function loopFx() {
+      if (!secretModal.classList.contains("open")) { fxRunning = false; return; }
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      for (let i = fxParticles.length - 1; i >= 0; i--) {
+        const p = fxParticles[i];
+        p.x += p.vx + Math.sin(p.y * 0.02) * 0.35;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        p.alpha -= 0.0045;
+        if (p.alpha <= 0 || p.y < -40) { fxParticles.splice(i, 1); continue; }
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, p.alpha);
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(p.rot);
+        fxCtx.font = `${p.size}px serif`;
+        fxCtx.textAlign = "center";
+        fxCtx.fillText(p.glyph, 0, 0);
+        fxCtx.restore();
+      }
+      requestAnimationFrame(loopFx);
+    }
+
+    function triggerLightBeam() {
+      lightBeam.classList.remove("sweep");
+      void lightBeam.offsetWidth;
+      lightBeam.classList.add("sweep");
+    }
+
+    function renderDedicationPage(dir = 0) {
+      const p = dedicationPages[currentPage];
+      const cls = dir > 0 ? "slide-left" : dir < 0 ? "slide-right" : "";
+      if (cls) dedicationText.classList.add(cls);
+
+      setTimeout(() => {
+        dedicationHeading.textContent = p.title;
+        dedicationHeading.style.display = p.title ? "block" : "none";
+        dedicationText.textContent = p.text;
+        finaleStarHeartWrap.classList.toggle("show", Boolean(p.isFinale));
+        moonBurstStage.classList.remove("show");
+
+        prevPageBtn.disabled = currentPage === 0;
+        nextPageBtn.disabled = currentPage === dedicationPages.length - 1;
+        pageDots.innerHTML = dedicationPages.map((_, i) =>
+          `<span class="page-dot ${i === currentPage ? "active" : ""}"></span>`
+        ).join("");
+
+        dedicationText.classList.remove("slide-left", "slide-right");
+        spawnSecretAtmosphere(14);
+      }, dir ? 140 : 0);
+    }
+
+    let touchStartX = 0;
+    secretBox.addEventListener("touchstart", e => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    secretBox.addEventListener("touchend", e => {
+      if (!dedicationViewer.classList.contains("show")) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) < 48) return;
+      if (dx < 0 && currentPage < dedicationPages.length - 1) {
+        currentPage++; renderDedicationPage(1);
+      } else if (dx > 0 && currentPage > 0) {
+        currentPage--; renderDedicationPage(-1);
+      }
+    }, { passive: true });
+
     prevPageBtn.addEventListener("click", () => {
-      if (currentPage > 0) { currentPage--; renderDedicationPage(); }
+      if (currentPage > 0) { currentPage--; renderDedicationPage(-1); }
     });
     nextPageBtn.addEventListener("click", () => {
-      if (currentPage < dedicationPages.length - 1) { currentPage++; renderDedicationPage(); }
+      if (currentPage < dedicationPages.length - 1) { currentPage++; renderDedicationPage(1); }
+    });
+
+    starHeartBtn.addEventListener("click", () => {
+      moonBurstStage.classList.add("show");
+      moonBurstStage.querySelectorAll(".orbit-star").forEach(el => el.remove());
+      const stars = ["⭐", "🌟", "✨", "💫", "⭐", "🌟", "✨", "💫"];
+      stars.forEach((st, idx) => {
+        const span = document.createElement("span");
+        span.className = "orbit-star";
+        span.textContent = st;
+        const angle = (idx / stars.length) * Math.PI * 2;
+        const rx = 74, ry = 54;
+        span.style.left = `calc(50% + ${Math.cos(angle) * rx}px - 10px)`;
+        span.style.top = `calc(50% + ${Math.sin(angle) * ry}px - 12px)`;
+        moonBurstStage.appendChild(span);
+      });
+      spawnSecretAtmosphere(48);
+      spawnColorfulHearts(85);
     });
 
     malokaBanner.addEventListener("click", () => {
@@ -867,6 +1099,8 @@
         secretAuthView.style.display = "block";
         dedicationViewer.classList.remove("show");
         secretModal.classList.add("open");
+        triggerLightBeam();
+        spawnSecretAtmosphere(24);
       }
     });
     closeSecretModal.addEventListener("click", () => secretModal.classList.remove("open"));
@@ -876,8 +1110,10 @@
       if (val === CONFIG.secretBannerPin || normalized === CONFIG.secretBannerPin) {
         currentPage = 0;
         secretAuthView.style.display = "none";
-        renderDedicationPage();
+        renderDedicationPage(0);
         dedicationViewer.classList.add("show");
+        triggerLightBeam();
+        spawnSecretAtmosphere(45);
         spawnColorfulHearts(42);
       } else { secretError.textContent = "كلمة السر غير صحيحة"; }
     });
