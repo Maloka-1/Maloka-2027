@@ -34,7 +34,7 @@
     }
     body.locked { overflow: hidden; height: 100vh; }
 
-    /* بانر Malokty العلوي (3 ضغطات لفتح الرسالة السرية) */
+    /* بانر Malokty العلوي */
     .top-banner {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -260,7 +260,7 @@
       white-space: pre-line; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
     }
 
-    /* القسم 5: نجمة القلب التفاعلية وزر المفاجأة */
+    /* القسم 5: نجمة القلب التفاعلية وزر القلوب الملونة */
     .constellation-box { position: relative; width: 320px; height: 300px; margin: 10px 0 18px; }
     #constellationSvg { width: 100%; height: 100%; overflow: visible; }
     #heartBurstCanvas { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); pointer-events: none; z-index: 5; }
@@ -311,16 +311,27 @@
     .star-message.fade { opacity: 0; transform: translateY(8px); }
 
     .surprise-btn {
-      margin-top: 18px; padding: 13px 28px; border-radius: 999px;
-      border: 1px solid rgba(243, 224, 181, 0.48);
-      background: linear-gradient(145deg, rgba(243, 224, 181, 0.22), rgba(198, 154, 73, 0.14));
-      color: var(--gold-light); font-family: 'Tajawal', sans-serif;
-      font-size: 1.02rem; font-weight: 600; cursor: pointer; display: none;
-      backdrop-filter: blur(8px); box-shadow: 0 0 24px rgba(212, 175, 106, 0.28);
-      transition: transform 0.2s ease;
+      margin-top: 18px;
+      padding: 12px 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 224, 181, 0.55);
+      background: linear-gradient(145deg, rgba(243, 224, 181, 0.2), rgba(198, 154, 73, 0.12));
+      color: var(--gold-light);
+      cursor: pointer;
+      display: none;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 26px rgba(212, 175, 106, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
     }
-    .surprise-btn.show { display: inline-flex; align-items: center; gap: 8px; animation: popIn 0.6s ease; }
-    .surprise-btn:active { transform: scale(0.94); }
+    .surprise-btn.show {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      animation: popIn 0.6s ease, btnGlow 2.4s ease-in-out infinite;
+    }
+    .surprise-btn:active { transform: scale(0.9); box-shadow: 0 0 38px rgba(243, 224, 181, 0.65); }
+    .btn-heart { font-size: 1.35rem; display: inline-block; animation: beatHeart 1.3s ease-in-out infinite; }
+    .btn-heart.big { font-size: 1.7rem; animation-delay: 0.2s; }
+    @keyframes beatHeart { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.26); } }
+    @keyframes btnGlow { 0%, 100% { box-shadow: 0 0 22px rgba(212, 175, 106, 0.28); } 50% { box-shadow: 0 0 36px rgba(243, 224, 181, 0.52); } }
     @keyframes popIn { from { opacity: 0; transform: scale(0.84); } to { opacity: 1; transform: scale(1); } }
 
     .surprise-card {
@@ -332,39 +343,118 @@
     .surprise-card.show { display: block; animation: popIn 0.65s ease; }
 
     .floating-heart {
-      position: fixed; font-size: 1.45rem; pointer-events: none; z-index: 2500;
-      animation: floatUp 2.6s ease-out forwards;
+      position: fixed; pointer-events: none; z-index: 2500;
+      will-change: transform, opacity;
+      animation: floatScreen var(--dur, 3.2s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    @keyframes floatUp {
-      0% { transform: translateY(0) scale(0.8); opacity: 1; }
-      100% { transform: translateY(-250px) scale(1.35); opacity: 0; }
+    @keyframes floatScreen {
+      0% { transform: translate(0, 0) scale(0.6) rotate(0deg); opacity: 0; }
+      12% { opacity: 1; }
+      100% { transform: translate(var(--dx, 0px), var(--dy, -105vh)) scale(var(--sc, 1.3)) rotate(var(--rot, 25deg)); opacity: 0; }
     }
 
-    /* نافذة البانر السرية */
+    /* نافذة البانر السرية — جو قمرين */
     .secret-modal {
       position: fixed; inset: 0; z-index: 2000;
-      background: rgba(5, 4, 4, 0.86); backdrop-filter: blur(12px);
+      background: radial-gradient(circle at 50% 35%, rgba(212, 175, 106, 0.14), rgba(4, 3, 3, 0.92) 72%);
+      backdrop-filter: blur(16px);
       display: none; align-items: center; justify-content: center; padding: 20px;
     }
     .secret-modal.open { display: flex; }
     .secret-box {
-      width: 100%; max-width: 420px; background: #14100d;
-      border: 1px solid var(--glass-border); border-radius: 20px;
-      padding: 26px 22px; text-align: center; position: relative; animation: popIn 0.35s ease;
+      width: 100%; max-width: 440px;
+      background:
+        radial-gradient(circle at 22% 14%, rgba(243, 224, 181, 0.18), transparent 42%),
+        radial-gradient(circle at 82% 18%, rgba(212, 175, 106, 0.14), transparent 45%),
+        rgba(14, 11, 9, 0.96);
+      border: 1px solid rgba(243, 224, 181, 0.42);
+      border-radius: 26px; padding: 30px 24px 26px; text-align: center; position: relative;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.82), 0 0 44px rgba(212, 175, 106, 0.22);
+      animation: qamarinModalIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
     }
-    .close-modal { position: absolute; top: 12px; left: 14px; background: none; border: none; color: var(--gold-light); font-size: 1.4rem; cursor: pointer; }
+    @keyframes qamarinModalIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .secret-box::before {
+      content: "";
+      position: absolute; top: 0; left: 10%; right: 10%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    }
+
+    .qamarin-stage {
+      position: relative; width: 116px; height: 74px;
+      margin: 0 auto 10px; display: flex; align-items: center; justify-content: center;
+    }
+    .qamarin-halo {
+      position: absolute; width: 96px; height: 96px; border-radius: 50%;
+      border: 1px dashed rgba(243, 224, 181, 0.36);
+      animation: qamarinOrbit 16s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes qamarinOrbit { to { transform: rotate(360deg); } }
+    .moon-twin {
+      font-size: 2.05rem; position: relative; z-index: 2;
+      filter: drop-shadow(0 0 14px rgba(243, 224, 181, 0.55));
+      animation: twinFloat 3.6s ease-in-out infinite;
+    }
+    .moon-twin.a { transform: translateX(14px) translateY(-3px); }
+    .moon-twin.b { transform: translateX(-14px) translateY(4px); animation-delay: 1.2s; }
+    @keyframes twinFloat {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(243, 224, 181, 0.45)); }
+      50% { filter: drop-shadow(0 0 22px rgba(255, 236, 194, 0.85)); }
+    }
+    .spark-dot {
+      position: absolute; width: 5px; height: 5px; border-radius: 50%;
+      background: var(--gold-light); box-shadow: 0 0 10px var(--gold-light);
+      animation: sparkBlink 2.2s ease-in-out infinite;
+    }
+    .spark-dot.s1 { top: 8px; right: 16px; }
+    .spark-dot.s2 { bottom: 10px; left: 18px; animation-delay: 0.7s; }
+    .spark-dot.s3 { top: 20px; left: 8px; animation-delay: 1.4s; }
+    @keyframes sparkBlink {
+      0%, 100% { opacity: 0.25; transform: scale(0.7); }
+      50% { opacity: 1; transform: scale(1.4); }
+    }
+
+    .secret-badge {
+      display: inline-block; padding: 4px 14px; border-radius: 999px;
+      border: 1px solid rgba(212, 175, 106, 0.36);
+      background: rgba(212, 175, 106, 0.1);
+      color: var(--gold-light); font-size: 0.78rem; letter-spacing: 1.8px;
+      margin-bottom: 8px;
+    }
+    .close-modal { position: absolute; top: 14px; left: 16px; background: none; border: none; color: var(--gold-light); font-size: 1.4rem; cursor: pointer; z-index: 3; }
     .secret-input {
       width: 100%; padding: 12px 14px; margin: 16px 0 12px; border-radius: 12px;
       border: 1px solid rgba(212, 175, 106, 0.35); background: rgba(255, 255, 255, 0.06);
       color: #fff; font-size: 1rem; text-align: center; outline: none;
     }
     .secret-btn {
-      width: 100%; padding: 11px; border-radius: 12px; border: none;
+      width: 100%; padding: 12px; border-radius: 12px; border: none;
       background: linear-gradient(145deg, #f3e0b5, #c69a49); color: #1c150c;
       font-weight: 700; font-size: 1rem; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(212, 175, 106, 0.28);
     }
     .secret-error { color: #ff9e9e; font-size: 0.9rem; min-height: 22px; margin-top: 8px; }
-    .secret-letter { display: none; font-family: 'Amiri', serif; font-size: 1.25rem; line-height: 2; color: #f8efd9; white-space: pre-line; margin-top: 10px; }
+    .secret-letter {
+      display: none; font-family: 'Amiri', serif; font-size: 1.34rem; line-height: 2.22;
+      color: #fff5df; white-space: pre-line; margin-top: 12px;
+      padding: 18px 16px; border-radius: 18px;
+      background: linear-gradient(180deg, rgba(243, 224, 181, 0.07), rgba(255, 255, 255, 0.02));
+      border: 1px dashed rgba(212, 175, 106, 0.42);
+      animation: letterReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes letterReveal {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .copy-secret-btn {
+      display: none; margin: 14px auto 0; padding: 9px 20px; border-radius: 999px;
+      border: 1px solid rgba(212, 175, 106, 0.45); background: rgba(212, 175, 106, 0.16);
+      color: var(--gold-light); font-size: 0.9rem; cursor: pointer;
+    }
   </style>
 </head>
 <body class="locked">
@@ -440,7 +530,7 @@
         </svg>
         <div class="vinyl" id="vinyl"><div class="moon-core"></div></div>
       </div>
-      <div class="song-title">قد السما وقد النجوم</div>
+      <div class="song-title">قمرين</div>
       <div class="time-row"><span id="currentTime">0:00</span><span id="durationTime">0:00</span></div>
       <button class="play-btn" id="playBtn" aria-label="تشغيل أو إيقاف">▶</button>
       <div class="player-hint" id="playerHint">شغّلها والقمر يدور لكِ</div>
@@ -462,7 +552,7 @@
     </div>
   </section>
 
-  <!-- 5) النجوم وزر المفاجأة -->
+  <!-- 5) النجوم وزر القلوب الملونة -->
   <section id="starsSection">
     <div class="reveal">
       <h2 class="section-title">تدري؟</h2>
@@ -478,25 +568,42 @@
       </div>
       <div class="star-message" id="starMessage"></div>
 
-      <button class="surprise-btn" id="surpriseBtn">✨ مفاجأة صغيرة</button>
+      <button class="surprise-btn" id="surpriseBtn" aria-label="قلوب ملونة">
+        <span class="btn-heart">❤️</span>
+        <span class="btn-heart big">💛</span>
+        <span class="btn-heart">💜</span>
+        <span class="btn-heart">🩵</span>
+        <span class="btn-heart">🩷</span>
+      </button>
+
       <div class="surprise-card" id="surpriseCard">
         حياتي بيكِ ليها طعم تاني ومختلف عن قبلك، أنا مكنتش عايش بس لما كلمتك روحي رجعت ليا وحسيت معنى الحب ومعنى الحياة 🤍
       </div>
     </div>
   </section>
 
-  <!-- نافذة كلمة السر الخاصة ببانر Malokty -->
+  <!-- نافذة كلمة السر الخاصة ببانر Malokty (جو قمرين) -->
   <div class="secret-modal" id="secretModal">
     <div class="secret-box">
       <button class="close-modal" id="closeSecretModal">✕</button>
-      <h3 style="font-family:'Aref Ruqaa',serif; font-size:1.7rem; color:var(--gold-light);">رسالة Malokty السرية</h3>
+      <div class="qamarin-stage" aria-hidden="true">
+        <div class="qamarin-halo"></div>
+        <span class="spark-dot s1"></span>
+        <span class="spark-dot s2"></span>
+        <span class="spark-dot s3"></span>
+        <span class="moon-twin a">🌙</span>
+        <span class="moon-twin b">🌕</span>
+      </div>
+      <div class="secret-badge">قمرين • MALOKTY ✨</div>
+      <h3 style="font-family:'Aref Ruqaa',serif; font-size:1.78rem; color:var(--gold-light);">رسالة قمرين لملوكتي</h3>
       <div id="secretAuthView">
-        <p style="color:#cbbba2; font-size:0.95rem; margin-top:6px;">اكتبي كلمة السر لفتح الرسالة</p>
+        <p style="color:#cbbba2; font-size:0.95rem; margin-top:6px;">اكتبي كلمة السر لفتح الليلة</p>
         <input type="text" class="secret-input" id="secretInput" placeholder="كلمة السر..." />
-        <button class="secret-btn" id="unlockSecretBtn">فتح الرسالة</button>
+        <button class="secret-btn" id="unlockSecretBtn">فتح الرسالة 🌕</button>
         <div class="secret-error" id="secretError"></div>
       </div>
       <div class="secret-letter" id="secretLetterContent"></div>
+      <button class="copy-secret-btn" id="copySecretBtn">نسخ الرسالة 🤍</button>
     </div>
   </div>
 
@@ -505,7 +612,8 @@
       passcode: "9122026",
       startDate: "2025-11-05T00:00:00",
       secretBannerPin: "5/11/2026",
-      secretMessage: "اكتب هنا الرسالة السرية اللي عايزها تظهر لملوكتي وبنوتي 🤍",
+      // اكتب هنا الرسالة السرية اللي هتقولها لجو قمرين
+      secretMessage: "🌙✨\n\n...\n\n🌕🤍",
       autoPlayOnScroll: true
     };
 
@@ -608,6 +716,7 @@
     const secretError = document.getElementById("secretError");
     const secretAuthView = document.getElementById("secretAuthView");
     const secretLetterContent = document.getElementById("secretLetterContent");
+    const copySecretBtn = document.getElementById("copySecretBtn");
 
     let bannerTapCount = 0, bannerTapTimer = null;
     malokaBanner.addEventListener("click", () => {
@@ -616,6 +725,7 @@
       if (bannerTapCount >= 3) {
         bannerTapCount = 0; secretError.textContent = ""; secretInput.value = "";
         secretAuthView.style.display = "block"; secretLetterContent.style.display = "none";
+        copySecretBtn.style.display = "none";
         secretModal.classList.add("open");
       }
     });
@@ -627,7 +737,15 @@
         secretAuthView.style.display = "none";
         secretLetterContent.textContent = CONFIG.secretMessage;
         secretLetterContent.style.display = "block";
+        copySecretBtn.style.display = "inline-block";
+        spawnColorfulHearts(36);
       } else { secretError.textContent = "كلمة السر غير صحيحة"; }
+    });
+    copySecretBtn.addEventListener("click", () => {
+      navigator.clipboard?.writeText(CONFIG.secretMessage).then(() => {
+        copySecretBtn.textContent = "تم النسخ 🤍";
+        setTimeout(() => { copySecretBtn.textContent = "نسخ الرسالة 🤍"; }, 1800);
+      });
     });
 
     /* 5) الألعاب النارية */
@@ -705,7 +823,7 @@
       });
     }, { threshold: 0.45 }).observe(document.getElementById("musicSection"));
 
-    /* 8) النجوم الـ 10 + انفجار شرارات + زر المفاجأة */
+    /* 8) النجوم الـ 10 + انفجار شرارات + زر القلوب الملونة */
     const burstCanvas = document.getElementById("heartBurstCanvas"), bCtx = burstCanvas.getContext("2d");
     let burstParticles = [];
     function resizeBurst() { burstCanvas.width = burstCanvas.offsetWidth; burstCanvas.height = burstCanvas.offsetHeight; }
@@ -786,16 +904,34 @@
       });
     });
 
-    surpriseBtn.addEventListener("click", (e) => {
-      surpriseCard.classList.add("show");
-      const rect = e.currentTarget.getBoundingClientRect();
-      for (let i = 0; i < 18; i++) {
-        const h = document.createElement("div"); h.className = "floating-heart";
-        h.textContent = Math.random() > 0.35 ? "💛" : "🤍";
-        h.style.left = (rect.left + Math.random() * rect.width) + "px";
-        h.style.top = rect.top + "px"; h.style.animationDelay = (Math.random() * 0.45) + "s";
-        document.body.appendChild(h); setTimeout(() => h.remove(), 3000);
+    function spawnColorfulHearts(total = 75) {
+      const hearts = ["❤️", "🧡", "💛", "💚", "🩵", "💙", "💜", "🤎", "🖤", "🤍", "🩷", "💖", "💘", "💝", "💕", "💗", "💓", "💞"];
+      for (let i = 0; i < total; i++) {
+        const h = document.createElement("div");
+        h.className = "floating-heart";
+        h.textContent = hearts[i % hearts.length];
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.top = (88 + Math.random() * 22) + "vh";
+        h.style.fontSize = (1.1 + Math.random() * 1.5) + "rem";
+        const dx = (Math.random() - 0.5) * 200;
+        const dy = -(95 + Math.random() * 45);
+        const rot = (Math.random() - 0.5) * 110;
+        const sc = 0.85 + Math.random() * 0.95;
+        const dur = 2.5 + Math.random() * 2.4;
+        h.style.setProperty("--dx", dx + "px");
+        h.style.setProperty("--dy", dy + "vh");
+        h.style.setProperty("--rot", rot + "deg");
+        h.style.setProperty("--sc", sc);
+        h.style.setProperty("--dur", dur + "s");
+        h.style.animationDelay = (Math.random() * 1.1) + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), (dur + 1.2) * 1000);
       }
+    }
+
+    surpriseBtn.addEventListener("click", () => {
+      surpriseCard.classList.add("show");
+      spawnColorfulHearts(75);
     });
   </script>
 </body>
